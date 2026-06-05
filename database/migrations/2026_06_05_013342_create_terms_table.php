@@ -25,12 +25,10 @@ Schema::create('add_class_to_terms', function (Blueprint $table) {
 });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+
     public function down(): void
     {
-        // add_class_to_terms is created inside up(), so it must be dropped too
+        
         Schema::dropIfExists('add_class_to_terms');
         Schema::dropIfExists('terms');
     }

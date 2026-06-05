@@ -1,18 +1,20 @@
+<?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Student extends Model
+class Subject extends Model
 {
-   
     protected $fillable = [
-        'student_id', 
-        'first_name', 
-        'last_name', 
-        'gender', 
-        'email', 
-        'password', 
-        'province', 
-        'generation_id'
+        'name',
+        'description',
     ];
+
+    public function teacherClassSubjects(): HasMany
+    {
+        return $this->hasMany(TeacherClassSubject::class, 'subject_id');
+    }
 }
+
