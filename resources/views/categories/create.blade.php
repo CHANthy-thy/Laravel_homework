@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Create Category</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
@@ -27,8 +27,14 @@
                                 <input type="text" name="name" class="form-control" id="name" required>
                             </div>
                             <div class="mb-3">
-                                <label for="dec" class="form-label">Description</label>
-                                <textarea name="dec" class="form-control" id="dec" rows="4" required></textarea>
+                                <label for="description" class="form-label">Description</label>
+                                <textarea name="description" class="form-control" id="description" rows="4">{{ old('description') }}</textarea>
+                            </div>
+                            <div class="mb-3 form-check">
+                                <input type="hidden" name="is_active" value="0">
+                                <input type="checkbox" name="is_active" value="1" class="form-check-input"
+                                    id="is_active" checked>
+                                <label for="is_active" class="form-check-label">Active</label>
                             </div>
                             <button type="submit" class="btn btn-primary">Create</button>
                         </form>
