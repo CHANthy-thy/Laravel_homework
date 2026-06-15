@@ -33,11 +33,11 @@ class Product extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        if (!$this->image) {
+        if (empty($this->image)) {
             return null;
         }
 
-        return url('storage/' . ltrim($this->image, '/'));
+        return asset('storage/' . ltrim($this->image, '/'));
     }
 }
 

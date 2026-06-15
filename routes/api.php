@@ -1,9 +1,8 @@
 <?php
 
-
-use App\Http\Controllers\StudentController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
 
-Route::apiResource('students', StudentController::class);
-
+Route::apiResource('products', ProductController::class);
 

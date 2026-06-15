@@ -17,14 +17,11 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // This project may not have the default User model installed.
+        // Keep seeding focused on the assignment tables.
 
         $this->call([
-            CustomerSeeder::class,
-            MovieSeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }
