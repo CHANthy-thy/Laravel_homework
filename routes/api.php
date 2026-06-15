@@ -1,5 +1,9 @@
 <?php
-use App\Http\Controllers\CategoryController;
+
+
+use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
-Route::apiResource('categories', CategoryController::class)->names('api.categories');
+Route::apiResource('students', StudentController::class);
+
+
