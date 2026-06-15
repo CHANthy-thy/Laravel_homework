@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import PersonalFinaceTracker from './PersonalFinaceTracker.vue'
-import "@/assets/css/main.css"
+import App from './App.vue'
 
-createApp(PersonalFinaceTracker).mount('#app')
+createApp(App).mount('#app')
