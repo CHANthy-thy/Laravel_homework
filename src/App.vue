@@ -1,26 +1,42 @@
 ﻿<template>
-  <div class="container">
-    <ProductCard v-for="n in 3" :key="n">
-      
-      <template #default="{ liked }">
-        <h3>Product #{{ n }}</h3>
-        <p>High-quality description for item {{ n }}.</p>
-        <span v-if="liked">❤️ Liked</span>
-      </template>
+  <DataTable :items="users" :columns="columns">
 
-      <template #badge>
-        {{ n === 1 ? 'NEW' : 'SALE' }}
-      </template>
+    <template #name="{ item }">
+      <strong>{{ item.name }}</strong>
+    </template>
 
-      <template #actions>
-        <button>Add to Cart</button>
-        <button>Wishlist</button>
-      </template>
+    <template #status="{ item }">
+      <span :style="{ color: item.status === 'active' ? 'green' : 'red' }">
+        {{ item.status }}
+      </span>
+    </template>
 
-    </ProductCard>
-  </div>
+    <template #status-header="{ column }">
+      <span>🔔 {{ column.label }}</span>
+    </template>
+
+    <template #actions="{ item }">
+      <button @click="edit(item)">Edit</button>
+      <button @click="remove(item)">Delete</button>
+    </template>
+
+  </DataTable>
 </template>
 
-<script setup lang="ts">
-import ProductCard from './components/ProductCard.vue';
+<script setup>
+import DataTable from './components/DataTable.vue';
+
+const users = [
+  { id: 1, name: 'Alice', status: 'active' },
+  { id: 2, name: 'Bob', status: 'inactive' }
+];
+
+const columns = [
+  { key: 'name', label: 'Name' },
+  { key: 'status', label: 'Status' },
+  { key: 'actions', label: 'Actions' }
+];
+
+const edit = (item) => console.log('Edit', item);
+const remove = (item) => console.log('Delete', item);
 </script>
