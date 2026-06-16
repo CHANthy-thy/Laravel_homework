@@ -1,42 +1,58 @@
-﻿<template>
-  <DataTable :items="users" :columns="columns">
+﻿<script setup>
+import {ref} from "vue";
+import StudentList from "./componets/StudentList.vue";
+import StudentDetail from "./componets/StudentDetail.vue";
 
-    <template #name="{ item }">
-      <strong>{{ item.name }}</strong>
-    </template>
+const students = ref([
+  {
+    id:1,
+  name: "thy",
+  age:20,
+  major: "Web",
+  images: "",
+  },
+  {
+    id:2,
+  name: "chan",
+  age:20,
+  major: "Teacher",
+  images: ""
+  },
+  {
+    id:3,
+  name: "chanthy",
+  age:20,
+  major: "Army",
+  images: ""
+  },
+  {
+    id:2,
+  name: "thychan",
+  age:20,
+  major: "Player",
+  images: ""
+  },
 
-    <template #status="{ item }">
-      <span :style="{ color: item.status === 'active' ? 'green' : 'red' }">
-        {{ item.status }}
-      </span>
-    </template>
+]);
+const selectedStudent = ref(null);
 
-    <template #status-header="{ column }">
-      <span>🔔 {{ column.label }}</span>
-    </template>
-
-    <template #actions="{ item }">
-      <button @click="edit(item)">Edit</button>
-      <button @click="remove(item)">Delete</button>
-    </template>
-
-  </DataTable>
-</template>
-
-<script setup>
-import DataTable from './components/DataTable.vue';
-
-const users = [
-  { id: 1, name: 'Alice', status: 'active' },
-  { id: 2, name: 'Bob', status: 'inactive' }
-];
-
-const columns = [
-  { key: 'name', label: 'Name' },
-  { key: 'status', label: 'Status' },
-  { key: 'actions', label: 'Actions' }
-];
-
-const edit = (item) => console.log('Edit', item);
-const remove = (item) => console.log('Delete', item);
+function showDetail() {
+  selectedStudent.value = students;
+}
+function closeDetail() {
+  selectedStudent.value = null;
+}
 </script>
+
+<template>
+  <h1>Student Directory</h1>
+  <StudentList
+  :students ="students"
+  @view-detail="showDetail"
+  />
+  <StudentDetail
+  v-if="selectedStudent"
+  :student="selectedStudent"
+  @close="closeDetail"
+  />
+</template>
