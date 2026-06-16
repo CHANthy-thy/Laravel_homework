@@ -2,37 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
-use App\Models\Product;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ProductSeeder extends Seeder
 {
     public function run(): void
     {
-        // Ensure we always have at least one category for the FK relationship.
-        $category = Category::query()->first();
-        if (! $category) {
-            $category = Category::query()->create([
-                'name' => 'Demo Category',
-                'description' => 'Seeder category',
-                'is_active' => true,
-            ]);
-        }
-
-
-        Product::query()->updateOrCreate(
+        DB::table('products')->insert([
             [
-                'category_id' => $category->id,
-                'name' => 'Demo Product',
+                'category_id' => 1, 
+                'name' => 'Coca Cola',
+                'image' => 'cocacola.jpg',
+                'price' => 0.50,
+                'stock' => 100,
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
             ],
-            [
-                'image' => null,
-                'price' => 19.99,
-                'stock' => 25,
-                'is_active' => true,
-            ]
-        );
+        ]);
     }
 }
-
