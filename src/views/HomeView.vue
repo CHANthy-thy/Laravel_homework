@@ -1,76 +1,219 @@
-<script setup>
-import { moviesData } from '../data/movies'
+<script setup lang="ts">
+import profileImage from '@/assets/images/ty.jpg'
 </script>
 
 <template>
-  <section>
-    <div class="mb-8 flex flex-col gap-3 rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-black/20 sm:p-8">
-      <span class="w-fit rounded-full bg-red-600/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.3em] text-red-400 ring-1 ring-red-500/20">
-        Now Streaming
-      </span>
-      <div class="max-w-3xl">
-        <h1 class="text-3xl font-black tracking-tight text-white sm:text-5xl">
-          ភាពយន្តទាំងអស់
-        </h1>
-        <p class="mt-3 text-sm leading-6 text-slate-400 sm:text-base">
-          Browse curated films by title, year, genre, and director in a cinematic dark-mode layout.
+  <main class="home">
+    <section class="hero">
+      <img class="profile-image" :src="profileImage" alt="Chanthy Chet" />
+
+      <div class="hero-content">
+        <p class="eyebrow">Available for Web Development Work</p>
+        <h1>Chanthy Chet</h1>
+        <h2>Full Stack Developer &amp; AI Engineer</h2>
+        <p class="tagline">
+          Building responsive and beautiful websites while learning modern web
+          technologies and AI innovation.
         </p>
       </div>
-    </div>
 
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <article
-        v-for="movie in moviesData"
-        :key="movie.id"
-        class="movie-card"
-      >
-        <div class="mb-5 flex items-start justify-between gap-4">
-          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 via-fuchsia-700 to-slate-950 text-2xl font-black text-white shadow-lg shadow-red-950/30">
-            {{ movie.title.charAt(0).toUpperCase() }}
-          </div>
-          <RouterLink
-            :to="{ name: 'genre', params: { slug: movie.genre } }"
-            class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-200 ring-1 ring-white/10 transition hover:bg-red-600 hover:text-white"
-          >
-            {{ movie.genre }}
-          </RouterLink>
-        </div>
+      <div class="actions">
+        <router-link class="button secondary" to="/projects">View My Work</router-link>
+        <router-link class="button primary" to="/about">About Me</router-link>
+      </div>
 
-        <h2 class="text-xl font-bold tracking-tight text-white">
-          {{ movie.title }}
-        </h2>
-        <p class="mt-1 text-sm font-medium text-slate-400">
-          ឆ្នាំបញ្ចាំង: <span class="text-slate-200">{{ movie.year }}</span>
-        </p>
-        <p class="mt-4 line-clamp-2 text-sm leading-6 text-slate-400">
-          {{ movie.synopsis }}
-        </p>
-
-        <RouterLink
-          :to="{ name: 'movie', params: { id: movie.id } }"
-          class="mt-6 inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-red-500 focus:outline-none focus:ring-4 focus:ring-red-500/20"
-        >
-          មើលលម្អិត
-          <span aria-hidden="true">→</span>
-        </RouterLink>
-      </article>
-    </div>
-  </section>
+      <div class="social-links" aria-label="Social links">
+        <a href="mailto:cthy4313@gmail.com" aria-label="Email Chanthy Chet">Mail</a>
+        <a href="tel:+85586663272" aria-label="Call Chanthy Chet">Call</a>
+      </div>
+    </section>
+  </main>
 </template>
 
 <style scoped>
-@reference "tailwindcss";
-
-.movie-card {
-  @apply relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-red-500/40 hover:bg-slate-800/90;
+.home {
+  min-height: calc(100vh - 98px);
+  padding: 0;
 }
 
-.movie-card::before {
-  @apply pointer-events-none absolute inset-0 bg-gradient-to-br from-red-500/10 via-transparent to-fuchsia-500/10 opacity-0 transition duration-300;
-  content: "";
+.hero {
+  align-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.2), transparent 28rem),
+    linear-gradient(135deg, #b36ad1 0%, #8f61b4 46%, #65509f 100%);
+  color: white;
+  display: grid;
+  justify-items: center;
+  min-height: calc(100vh - 98px);
+  overflow: hidden;
+  padding: 44px 24px 34px;
+  position: relative;
+  text-align: center;
 }
 
-.movie-card > * {
-  @apply relative;
+.hero-content {
+  animation: float-up 560ms ease both;
+  max-width: 960px;
+}
+
+.eyebrow {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: white;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 26px 0 28px;
+  padding: 8px 14px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: white;
+  font-size: clamp(58px, 8vw, 92px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 0 0 26px;
+}
+
+h2 {
+  color: white;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  margin: 0 0 34px;
+}
+
+.tagline {
+  color: white;
+  font-size: clamp(18px, 2.2vw, 25px);
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 760px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  margin-top: 46px;
+}
+
+.button {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 700;
+  min-width: 220px;
+  padding: 20px 30px;
+  text-decoration: none;
+  transition: box-shadow 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: #16c288;
+  box-shadow: 8px 8px 0 rgba(85, 89, 133, 0.56);
+  color: white;
+}
+
+.secondary {
+  background: white;
+  color: #111827;
+}
+
+.profile-image {
+  animation: image-pop 760ms 180ms ease both;
+  aspect-ratio: 1;
+  border: 5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 18px 44px rgba(57, 40, 84, 0.3);
+  display: block;
+  height: clamp(132px, 13vw, 164px);
+  object-fit: cover;
+  object-position: center top;
+  transition: border-radius 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  width: clamp(132px, 13vw, 164px);
+}
+
+.profile-image:hover {
+  box-shadow: 0 24px 56px rgba(57, 40, 84, 0.4);
+  transform: translateY(-4px);
+}
+
+.social-links {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  margin-top: 42px;
+}
+
+.social-links a {
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.social-links a:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes image-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: calc(100vh - 148px);
+    padding: 38px 20px 30px;
+  }
+
+  h1 {
+    font-size: 46px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .actions {
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .button {
+    font-size: 17px;
+    min-width: min(100%, 240px);
+    padding: 16px 22px;
+  }
 }
 </style>
